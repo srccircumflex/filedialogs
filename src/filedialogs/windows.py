@@ -70,8 +70,12 @@ def starter(
         if not r:
             return None
         elif multiple:
-            r = r.split('\x00')
-            dirname = r[0]
-            return [Path(dirname, p) for p in r[1:]]
+            if '\x00' in r:
+                r = r.split('\x00')
+                dirname = r[0]
+                return [Path(dirname, p) for p in r[1:] if p] 
+            else:
+                return [Path(r)]
         else:
             return Path(r)
+
